@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CT Gold #01-01 | 永久产权食阁单位投资机会</title>
+    <meta name="description" content="CT Gold麦弗逊B1工业楼 - 独家永久产权食阁单位#01-01，2,293平方呎，新加坡$6,870,635。无需抽签，投资潜力巨大。">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #D4AF37;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+            --accent: #2c3e50;
+            --success: #27ae60;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #fff;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--accent) 0%, #34495e 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .contact-header {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .contact-header a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 2px solid white;
+            border-radius: 5px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .contact-header a:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--dark);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.8) 0%, rgba(52, 73, 94, 0.8) 100%), 
+                        url('assets/building_exterior.jpg') center/cover;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--primary);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .hero-description {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .highlight-card h3 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .highlight-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .selling-points {
+            background: var(--light);
+            padding: 40px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+
+        .selling-points h3 {
+            color: var(--accent);
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .selling-points p {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .detail-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: var(--accent);
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-item span {
+            display: block;
+            font-size: 1.3em;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .image-section {
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .image-section img:hover {
+            transform: scale(1.02);
+        }
+
+        .image-caption {
+            margin-top: 15px;
+            color: #666;
+            font-size: 0.95em;
+            font-style: italic;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent) 0%, #34495e 100%);
+            color: white;
+            padding: 60px 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .cta-section h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .cta-section p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.9em;
+            line-height: 1.8;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            margin-bottom: 20px;
+        }
+
+        .footer-section strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .footer-disclaimer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            font-size: 0.85em;
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .section-title {
+                font-size: 1.8em;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">CT GOLD</div>
+            <div class="contact-header">
+                <a href="#wechat-contact">微信咨询</a>
+                <a href="tel:+6588044132">致电</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>永久产权投资机会！</h1>
+        <div class="hero-subtitle">单位 #01-01 | 食阁 | CT Gold</div>
+        <div class="hero-description">麦弗逊工业区唯一可用的投资机会</div>
+        <div class="cta-buttons">
+            <a href="#wechat-contact" class="btn-primary">微信咨询</a>
+            <a href="tel:+6588044132" class="btn-secondary">直接致电</a>
+        </div>
+    </section>
+
+    <!-- Investment Highlights -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">投资亮点</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <h3>$6,870,635</h3>
+                    <p>优质永久产权单位的具竞争力价格</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>2,293 平方呎</h3>
+                    <p>宽敞的食阁单位，布局优秀</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>永久产权</h3>
+                    <p>无产权到期风险 - 永久拥有</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>无需抽签</h3>
+                    <p>直接购买，无需抽签流程</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lunch Crowd Opportunity -->
+    <section class="section" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">午餐高峰期商机</h2>
+            
+            <div class="selling-points">
+                <h3>🍽️ 强劲的午餐人流</h3>
+                <p>麦弗逊工业区拥有众多周边工业楼宇，每天中午11:30至下午1:30期间，来自周围建筑的数百名员工需要就餐。作为B1食阁单位，您的业务将直接受益于这一稳定的高峰期客流。</p>
+                <p>根据本区域的市场分析，工业区食阁在午餐高峰期可吸引100-300+名顾客，平均每位顾客消费$6-12新加坡元。这意味着稳定且可预测的每日收入。</p>
+            </div>
+
+            <div class="selling-points">
+                <h3>📍 优越的地理位置</h3>
+                <p>CT Gold位于麦弗逊工业区的中心，靠近Circuit Road美食中心和多个购物中心。该区域已成为新加坡的一个成熟商业集群，拥有众多物流公司、轻工业制造商和科技企业。</p>
+                <p>周边设施完善，包括NTUC FairPrice、Prime超市、Sheng Siong等超市，以及众多餐饮选择。这为食阁业务创造了理想的营商环境。</p>
+            </div>
+
+            <div class="selling-points">
+                <h3>🚚 便利的交通连接</h3>
+                <p>直接连接新加坡主要高速公路（PIE、CTE、KPE），距离麦弗逊地铁站仅600米。这确保了从周边建筑和地铁的便捷人流。</p>
+                <p>20分钟内可到达中央商务区和乌节路，为食阁业务吸引更广泛的客户群体提供了可能。</p>
+            </div>
+
+            <div class="selling-points">
+                <h3>💰 多元化收入流</h3>
+                <p>除了午餐高峰期（11:30 AM - 1:30 PM），您还可以通过以下方式增加收入：</p>
+                <ul style="margin-left: 20px; color: #555;">
+                    <li>早餐服务（7:00 AM - 9:00 AM）</li>
+                    <li>下午茶点（2:00 PM - 4:00 PM）</li>
+                    <li>全天饮料和小食</li>
+                    <li>办公室会议餐饮服务</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Building Overview -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">CT Gold 建筑外观</h2>
+            <div class="image-section">
+                <img src="assets/building_exterior.jpg" alt="CT Gold麦弗逊建筑外观">
+                <div class="image-caption">现代化的B1工业建筑，配备最新设施</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unit Details -->
+    <section class="section" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">单位详情</h2>
+            <div class="detail-row">
+                <div class="detail-item">
+                    <strong>单位号码</strong>
+                    <span>#01-01</span>
+                </div>
+                <div class="detail-item">
+                    <strong>单位类型</strong>
+                    <span>工业食阁</span>
+                </div>
+                <div class="detail-item">
+                    <strong>建筑面积</strong>
+                    <span>2,293 平方呎</span>
+                </div>
+                <div class="detail-item">
+                    <strong>位置</strong>
+                    <span>麦弗逊，新加坡</span>
+                </div>
+                <div class="detail-item">
+                    <strong>产权类型</strong>
+                    <span>永久产权</span>
+                </div>
+                <div class="detail-item">
+                    <strong>是否需要抽签</strong>
+                    <span>否</span>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background: white; border-radius: 8px; border: 2px solid var(--primary);">
+                <strong style="font-size: 1.2em; color: var(--accent);">询价：新加坡元 $6,870,635</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floor Plan -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">B1楼层平面图</h2>
+            <div class="image-section">
+                <img src="assets/floor_plan.png" alt="CT Gold B1楼层平面图 - 单位#01-01位置">
+                <div class="image-caption">B1楼层平面图显示单位#01-01的位置</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why CT Gold -->
+    <section class="section" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">为什么选择 CT Gold？</h2>
+            
+            <div class="selling-points">
+                <h3>🏢 优越的地理位置</h3>
+                <p>位于麦弗逊，一个战略性的工业中心，拥有优秀的连接性和高人流量。</p>
+            </div>
+
+            <div class="selling-points">
+                <h3>💼 强大的投资潜力</h3>
+                <p>永久产权工业食阁单位在新加坡极为罕见，备受投资者和经营者青睐。</p>
+            </div>
+
+            <div class="selling-points">
+                <h3>📋 无需抽签</h3>
+                <p>直接购买，无需抽签流程 - 加快收购时间。</p>
+            </div>
+
+            <div class="selling-points">
+                <h3>🔄 高租赁收益</h3>
+                <p>工业食阁单位在这个优越位置通常能获得强劲的租赁回报。</p>
+            </div>
+
+            <div class="selling-points">
+                <h3>🏗️ 现代化设施</h3>
+                <p>CT Gold配备最先进的设施和优秀的建筑管理。</p>
+            </div>
+
+            <div class="selling-points">
+                <h3>⏰ 有限的可用性</h3>
+                <p>这是唯一可用的单位 - 一个罕见的机会，不会持久。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rare Opportunity -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">罕见的永久产权机会</h2>
+            <div style="background: linear-gradient(135deg, #fff8e1 0%, #ffe0b2 100%); padding: 40px; border-radius: 10px; border-left: 5px solid var(--primary);">
+                <p style="font-size: 1.1em; color: var(--dark); line-height: 1.8; margin-bottom: 20px;">
+                    永久产权工业食阁单位在新加坡日益稀缺。CT Gold的这一独家机会代表了一项具有强大基本面和优秀长期价值的独特投资。
+                </p>
+                <p style="font-size: 1.2em; color: var(--accent); font-weight: bold; text-align: center;">
+                    这是唯一可用的单位。不要错过这个机会！
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WeChat Contact Section -->
+    <section class="section" id="wechat-contact" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">通过微信联系我们</h2>
+            <p style="font-size: 1.1em; color: #555; margin-bottom: 30px;">扫描下方二维码或长按添加微信好友</p>
+            <div style="background: white; padding: 40px; border-radius: 15px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                <img src="assets/wechat_qr.jpg" alt="好汉哥 WeChat QR Code" style="max-width: 300px; height: auto; border-radius: 10px;">
+                <p style="margin-top: 20px; font-size: 1.2em; color: var(--accent); font-weight: bold;">好汉哥</p>
+                <p style="color: #666; margin-top: 10px;">长按二维码扫描添加好友</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <h3>准备投资？</h3>
+            <p>立即联系Terry Yuen了解更多关于这一独家机会的信息。</p>
+            <div class="cta-buttons">
+                <a href="#wechat-contact" class="btn-primary">微信：好汉哥</a>
+                <a href="tel:+6588044132" class="btn-secondary">致电：+65 8804 4132</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <strong>CT Gold @ 麦弗逊</strong>
+                <div>永久产权工业B1建筑</div>
+                <div>官方营销代理：Terry Yuen</div>
+            </div>
+            
+            <div class="footer-section">
+                <strong>Terry Yuen</strong>
+                <div>房地产专业人士</div>
+                <div>CEA 注册号：R030418F</div>
+                <div>微信：好汉哥 | 致电：+65 8804 4132</div>
+                <div>邮箱：tgy0660@yahoo.com.sg</div>
+            </div>
+
+            <div class="footer-disclaimer">
+                © 2026 CT Gold。版权所有。| 免责声明：这是营销材料。在做出任何投资决定之前，请咨询您的法律顾问。
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
