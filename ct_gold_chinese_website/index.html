@@ -240,11 +240,11 @@
             </div>
             <div class="img-grid reveal">
                 <div class="img-card">
-                    <img src="https://z-cdn-media.chatglm.cn/files/292f25de-e0ad-4077-8846-d04fe6b215a5.jpg?auth_key=1884109112-ea476ec569d8416f87a82cdcf017f04d-0-b6209e425271e8302702250a4d052cc" alt="CT Gold 建筑外观">
+                    <img src="https://z-cdn-media.chatglm.cn/files/0256612b-4d56-4d5c-a9ec-154366e4f83b.png?auth_key=1884275238-e0201b8850234733a6f969848c2e55b8-0-eac430cf31e6215734b17d6c1bab092d" alt="CT Gold 建筑外观">
                     <div class="img-card-caption">建筑外观 — 店铺与绿植环绕</div>
                 </div>
                 <div class="img-card">
-                    <img src="https://z-cdn-media.chatglm.cn/files/cc0ff840-240a-4093-9ce7-9a9daab20762.jpg?auth_key=1884109112-30d53cf4dd9744e4e880d4a7c31e16d7e-0-fdb3c70a36c5b3c8d9535b518194e760" alt="CT Gold 夜景">
+                    <img src="https://z-cdn-media.chatglm.cn/files/c17a5138-6097-4ebf-b8ad-52fbd52c49e5.png?auth_key=1884275238-0c925258debe4c008eeb19d99c478a24-0-23e02cbbc5b16873b980556e191d0816" alt="CT Gold 夜景">
                     <div class="img-card-caption">夜景 — "新加坡罕见永久地契"</div>
                 </div>
             </div>
@@ -260,7 +260,7 @@
             </div>
             <div class="reveal" style="margin:1.5rem 0;">
                 <div class="img-showcase" style="max-height:300px;overflow:hidden;border-radius:var(--r);border:1px solid var(--border);">
-                    <img src="https://z-cdn-media.chatglm.cn/files/79158660-841f-486a-b47a-5bbfe5358070.jpg?auth_key=1884109112-7b197810f127405cb2ebe37683642b43-0-dd483d186617c992c58fd568477537c" alt="餐饮场景">
+                    <img src="https://z-cdn-media.chatglm.cn/files/4cfe3d1a-aedf-440e-92be-95f54256e2fc.png?auth_key=1884275238-10ca71c595944231bc85f2456ed45b17-0-c7b0adaf7229121957ecd4a71d1765ef" alt="餐饮场景">
                 </div>
                 <p class="img-caption">周边丰富的餐饮选择为食阁业务创造理想营商环境</p>
             </div>
@@ -397,7 +397,7 @@
             </div>
             <div class="reveal">
                 <div class="img-showcase" style="max-height:500px;overflow:hidden;border:1px solid var(--border);border-radius:var(--r);">
-                    <img src="https://z-cdn-media.chatglm.cn/files/92db4217-22f1-4419-bcb9-f5fbbdc27029.jpg?auth_key=1884109112-07eb2a6aeec94bcc9a008272566f719a-0-9ed7b73976920267c8f65b3b804b0f" alt="1楼平面图 — #01-01 位置概览">
+                    <img src="https://z-cdn-media.chatglm.cn/files/5804602f-b047-4caf-b1c6-8fb239fd6af9.png?auth_key=1884275238-dfa730087993401ea9021d6a81e042cc-0-559b96c734f109bd26c7eb93669835c0" alt="1楼平面图 — #01-01 位置概览">
                 </div>
                 <p class="img-caption">1楼整体平面图 — <span style="color:var(--gold);">橙色区域</span>为#01-01，左侧为#01-02和#01-03无摊位餐厅</p>
             </div>
@@ -589,7 +589,6 @@
 
     <script>
         (function() {
-            // Reveal on scroll - with try/catch so any error won't break everything
             try {
                 var obs = new IntersectionObserver(function(entries) {
                     entries.forEach(function(entry) {
@@ -598,20 +597,16 @@
                         }
                     });
                 }, { threshold: 0.1 });
-
                 var revealEls = document.querySelectorAll('.reveal');
                 for (var i = 0; i < revealEls.length; i++) {
                     obs.observe(revealEls[i]);
                 }
             } catch(e) {
-                // If observer fails, show everything immediately
                 var fallback = document.querySelectorAll('.reveal');
                 for (var j = 0; j < fallback.length; j++) {
                     fallback[j].classList.add('vis');
                 }
             }
-
-            // Hide floating button when hero is visible
             try {
                 var floatBtn = document.querySelector('.float-wc');
                 var heroEl = document.querySelector('.hero');
@@ -629,8 +624,6 @@
                     heroObs.observe(heroEl);
                 }
             } catch(e) {}
-
-            // Smooth scroll for anchor links
             try {
                 var anchors = document.querySelectorAll('a[href^="#"]');
                 for (var k = 0; k < anchors.length; k++) {
@@ -647,8 +640,6 @@
                 }
             } catch(e) {}
         })();
-
-        // QR Modal functions (global scope for onclick)
         function openQR() {
             var modal = document.getElementById('qrModal');
             var inner = document.querySelector('#qrModal > div');
@@ -656,7 +647,6 @@
             if (inner) { inner.style.transform = 'scale(1) translateY(0)'; }
             document.body.style.overflow = 'hidden';
         }
-
         function closeQR(e) {
             if (!e || e.target === e.currentTarget) {
                 var modal = document.getElementById('qrModal');
@@ -666,697 +656,9 @@
                 document.body.style.overflow = '';
             }
         }
-
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') closeQR();
         });
-
-        // SAFETY NET: If observer didn't fire after 1.5s, force-show everything
-        setTimeout(function() {
-            var hidden = document.querySelectorAll('.reveal:not(.vis)');
-            for (var n = 0; n < hidden.length; n++) {
-                hidden[n].classList.add('vis');
-            }
-        }, 1500);
-    </script>
-</body>
-</html>
-
-
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CT Gold #01-01 | 麦弗逊永久产权食阁 — 最后一个可用单位</title>
-    <meta name="description" content="CT Gold麦弗逊B1工业食阁#01-01，2,293平方呎(213平方米)，永久产权，无需抽签，海外买家免ABSD。新加坡$6,870,635。最后一个可用单位。">
-    <meta property="og:title" content="CT Gold 食阁投资 — 最后一个单位">
-    <meta property="og:description" content="永久产权 · 无需抽签 · 海外买家免ABSD · 2,293平方呎">
-    <meta property="og:image" content="https://z-cdn-media.chatglm.cn/files/779ffca8-afcd-4b8f-a6d8-bdede8470ad8.jpg?auth_key=1884109112-9ad983e692eb40d2913d3d6d0b954db3-0-da10b645e81dc89f01f9df60bdb8c22">
-    <meta property="og:type" content="website">
-    <style>
-        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-        :root{--bg:#050505;--card:rgba(255,255,255,0.03);--border:rgba(255,255,255,0.1);--text:#fff;--text-2:#a3a3a3;--text-3:#737373;--blue:#3b82f6;--blue-s:rgba(59,130,246,0.15);--green:#22c55e;--green-s:rgba(34,197,94,0.15);--wechat:#07C160;--wechat-s:rgba(7,193,96,0.1);--gold:#d4af37;--gold-s:rgba(212,175,55,0.1);--gold-b:rgba(212,175,55,0.25);--red:#ef4444;--red-s:rgba(239,68,68,0.1);--r:1rem;--font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",sans-serif}
-        html{scroll-behavior:smooth}
-        body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
-        a{color:inherit;text-decoration:none}button{font-family:var(--font);cursor:pointer;border:none}img{display:block;max-width:100%}
-        .c{max-width:72rem;margin:0 auto;padding:0 1.5rem}
-
-        .nav{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid var(--border);backdrop-filter:blur(24px);background:rgba(5,5,5,0.85)}
-        .nav-in{max-width:72rem;margin:0 auto;padding:0 1.5rem;height:4rem;display:flex;align-items:center;justify-content:space-between}
-        .nav-logo{display:flex;align-items:center;gap:0.75rem}
-        .nav-logo-icon{width:2rem;height:2rem;background:var(--gold);border-radius:0.5rem;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.65rem;color:#000;letter-spacing:0.05em}
-        .nav-logo-text{font-weight:600;font-size:1.05rem}
-        .nav-logo-text span{color:var(--gold)}
-        .nav-right{display:flex;align-items:center;gap:0.75rem}
-        .nav-wc{font-size:0.8rem;color:var(--wechat);font-weight:500;display:flex;align-items:center;gap:0.375rem;background:var(--wechat-s);padding:0.375rem 0.875rem;border-radius:2rem;border:1px solid rgba(7,193,96,0.2)}
-        .nav-call{font-size:0.8rem;color:var(--text-2);display:none;align-items:center;gap:0.375rem}
-        @media(min-width:768px){.nav-call{display:flex}}
-
-        .hero{position:relative;width:100%;min-height:100vh;overflow:hidden;display:flex;align-items:center}
-        .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.6)}
-        .hero-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,5,5,0.5) 0%,rgba(5,5,5,0.3) 40%,rgba(5,5,5,0.7) 75%,rgba(5,5,5,1) 100%);z-index:2}
-        .hero-c{position:relative;z-index:3;padding:8rem 0 5rem}
-        .hero-tag{display:inline-flex;align-items:center;gap:0.5rem;padding:0.375rem 1rem;background:var(--red-s);border:1px solid rgba(239,68,68,0.25);border-radius:2rem;font-size:0.75rem;font-weight:600;color:var(--red);margin-bottom:1.25rem;opacity:0;animation:fu .8s .3s forwards}
-        .hero h1{font-size:clamp(2rem,6vw,3.75rem);font-weight:600;line-height:1.1;letter-spacing:-0.01em;margin-bottom:0.75rem;opacity:0;animation:fu .8s .5s forwards}
-        .hero h1 span{color:var(--gold)}
-        .hero-sub{font-size:1.05rem;color:var(--text-2);max-width:32rem;line-height:1.7;margin-bottom:2rem;opacity:0;animation:fu .8s .7s forwards}
-        .hero-sub strong{color:var(--text);font-weight:500}
-        .hero-ctas{display:flex;flex-wrap:wrap;gap:0.75rem;opacity:0;animation:fu .8s .9s forwards}
-        .btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;border-radius:0.5rem;font-size:0.875rem;font-weight:500;transition:all .2s}
-        .btn-wc{background:var(--wechat);color:#fff}.btn-wc:hover{background:#06ad56}
-        .btn-gold{background:var(--gold);color:#000;font-weight:600}.btn-gold:hover{background:#e0b93a;transform:translateY(-2px);box-shadow:0 8px 25px rgba(212,175,55,0.3)}
-        .btn-ghost{background:rgba(255,255,255,0.08);color:#fff;border:1px solid var(--border)}.btn-ghost:hover{background:rgba(255,255,255,0.12)}
-
-        .price-bar{background:rgba(255,255,255,0.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem 0}
-        .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:var(--r);overflow:hidden}
-        .price-item{background:var(--bg);padding:1.5rem;text-align:center}
-        .price-item .label{font-size:0.7rem;color:var(--text-3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.375rem}
-        .price-item .val{font-size:1.25rem;font-weight:600}
-        .price-item .val.gold{color:var(--gold)}.price-item .val.green{color:var(--green)}.price-item .val.blue{color:var(--blue)}
-        .price-item .unit{font-size:0.75rem;color:var(--text-3);font-weight:400}
-        @media(max-width:640px){.price-grid{grid-template-columns:repeat(2,1fr)}}
-
-        .sec{padding:5rem 0}
-        .sec-label{display:inline-flex;align-items:center;gap:0.5rem;padding:0.375rem 1rem;border-radius:2rem;font-size:0.75rem;font-weight:500;margin-bottom:1rem}
-        .sec-title{font-size:clamp(1.5rem,4vw,2.25rem);font-weight:600;line-height:1.2;margin-bottom:0.75rem}
-        .sec-desc{font-size:0.95rem;color:var(--text-2);max-width:36rem;line-height:1.7}
-
-        .hl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}
-        @media(max-width:640px){.hl-grid{grid-template-columns:1fr}}
-        .hl-card{padding:1.5rem;border-radius:var(--r);border:1px solid var(--border);background:var(--card);transition:all .3s}
-        .hl-card:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);transform:translateY(-3px)}
-        .hl-card .icon{width:2.5rem;height:2.5rem;border-radius:0.625rem;display:flex;align-items:center;justify-content:center;margin-bottom:0.875rem;font-size:1.1rem}
-        .hl-card h3{font-size:1.5rem;font-weight:600;margin-bottom:0.25rem}
-        .hl-card h3.gold{color:var(--gold)}.hl-card h3.green{color:var(--green)}.hl-card h3.blue{color:var(--blue)}
-        .hl-card p{font-size:0.85rem;color:var(--text-2);line-height:1.6}
-
-        .content-block{padding:1.75rem;border-radius:var(--r);border:1px solid var(--border);background:var(--card);margin-bottom:1rem;transition:all .3s}
-        .content-block:hover{border-color:rgba(255,255,255,0.15)}
-        .content-block h3{font-size:1.05rem;font-weight:600;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem}
-        .content-block p{font-size:0.9rem;color:var(--text-2);line-height:1.8;margin-bottom:0.75rem}
-        .content-block p:last-child{margin-bottom:0}
-        .content-block ul{margin:0.5rem 0 0 1.25rem;font-size:0.9rem;color:var(--text-2);line-height:1.8}
-        .content-block li{padding:0.25rem 0}.content-block li::marker{color:var(--gold)}
-
-        .det-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:var(--r);overflow:hidden;margin:2rem 0}
-        @media(max-width:640px){.det-grid{grid-template-columns:repeat(2,1fr)}}
-        .det-cell{background:var(--bg);padding:1.25rem 1.5rem}
-        .det-cell .d-label{font-size:0.7rem;color:var(--text-3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.25rem}
-        .det-cell .d-val{font-size:1rem;font-weight:600}
-        .det-cell .d-val.gold{color:var(--gold)}.det-cell .d-val.green{color:var(--green)}.det-cell .d-val.blue{color:var(--blue)}
-        .det-cell .d-sub{font-size:0.75rem;color:var(--text-3);font-weight:400;margin-top:0.125rem}
-
-        .img-showcase{width:100%;border-radius:var(--r);overflow:hidden;position:relative}
-        .img-showcase img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-        .img-caption{text-align:center;font-size:0.8rem;color:var(--text-3);margin-top:0.75rem}
-
-        .img-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
-        @media(max-width:640px){.img-grid{grid-template-columns:1fr}}
-        .img-card{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);background:var(--card);transition:all .3s}
-        .img-card:hover{border-color:rgba(255,255,255,0.2);transform:translateY(-3px)}
-        .img-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
-        .img-card-caption{padding:1rem;text-align:center;font-size:0.8rem;color:var(--text-3)}
-
-        .urgency{padding:2rem;border-radius:var(--r);background:linear-gradient(135deg,rgba(239,68,68,0.08),rgba(239,68,68,0.03));border:1px solid rgba(239,68,68,0.2);text-align:center}
-        .urgency h3{font-size:1.25rem;font-weight:600;margin-bottom:0.75rem}
-        .urgency h3 span{color:var(--red)}
-        .urgency p{font-size:0.95rem;color:var(--text-2);line-height:1.7}
-
-        .wc-contact{padding:3rem;border-radius:var(--r);border:1px solid rgba(7,193,96,0.2);background:linear-gradient(135deg,rgba(7,193,96,0.05),rgba(7,193,96,0.02));text-align:center}
-        .wc-qr{width:200px;height:200px;margin:1.5rem auto;background:#fff;border-radius:1rem;padding:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(7,193,96,0.08)}
-        .wc-qr img{width:100%;height:100%;object-fit:contain;border-radius:0.5rem}
-        .wc-id{font-size:0.85rem;color:var(--text-3);margin-top:0.75rem}
-        .wc-id strong{color:var(--text)}
-        .wc-alt{display:flex;justify-content:center;gap:1.5rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);flex-wrap:wrap}
-        .wc-alt a{font-size:0.8rem;color:var(--text-3);display:flex;align-items:center;gap:0.375rem;transition:color .2s}
-        .wc-alt a:hover{color:var(--text)}
-
-        .footer{border-top:1px solid var(--border);padding:2rem 0;font-size:0.8rem;color:var(--text-3);text-align:center}
-        .footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
-        .footer-links{display:flex;gap:1.5rem}
-        .footer-links a{transition:color .2s}.footer-links a:hover{color:var(--text)}
-        .footer-disclaimer{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);font-size:0.75rem;color:var(--text-3);line-height:1.6}
-
-        .float-wc{position:fixed;bottom:2rem;right:2rem;z-index:50;display:flex;align-items:center;gap:0.75rem;padding:0.875rem 1.25rem;border-radius:3rem;background:var(--wechat);color:#fff;font-size:0.875rem;font-weight:600;box-shadow:0 8px 25px rgba(7,193,96,0.3);transition:all .3s}
-        .float-wc:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(7,193,96,0.4)}
-        .float-wc .fw-i{width:2.25rem;height:2.25rem;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-        .float-wc .fw-l{white-space:nowrap}
-        @media(max-width:768px){.float-wc .fw-l{display:none}.float-wc{padding:0;border-radius:50%}.float-wc .fw-i{width:3rem;height:3rem}}
-
-        @keyframes fu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-        .reveal{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.4,0,.2,1)}
-        .reveal.vis{opacity:1;transform:translateY(0)}
-
-        .qr-close{position:absolute;top:1rem;right:1rem;width:2rem;height:2rem;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;transition:background .2s}
-        .qr-close:hover{background:rgba(255,255,255,0.2)}
-
-        .dev-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
-        @media(max-width:768px){.dev-grid{grid-template-columns:1fr}}
-    </style>
-</head>
-<body>
-
-    <nav class="nav">
-        <div class="nav-in">
-            <a href="#" class="nav-logo">
-                <div class="nav-logo-icon">CT<br>GOLD</div>
-                <span class="nav-logo-text">CT Gold <span>#01-01</span></span>
-            </a>
-            <div class="nav-right">
-                <a href="tel:+6588044132" class="nav-call">
-                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                    +65 8804 4132
-                </a>
-                <button class="nav-wc" onclick="openQR()">
-                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295.06 0 .12-.02.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05a6.42 6.42 0 01-.253-1.815c0-3.544 3.27-6.42 7.303-6.42.262 0 .517.022.773.042C16.794 4.308 13.084 2.188 8.691 2.188zm-2.87 4.401a1.026 1.026 0 110 2.052 1.026 1.026 0 010-2.052zm5.827 0a1.026 1.026 0 110 2.052 1.026 1.026 0 010-2.052zm4.866 3.628c-3.508 0-6.353 2.395-6.353 5.35 0 2.956 2.845 5.35 6.353 5.35.71 0 1.393-.108 2.04-.307a.699.699 0 01.578.08l1.527.893a.262.262 0 00.134.043.237.237 0 00.233-.237c0-.058-.023-.115-.039-.171l-.313-1.186a.477.477 0 01.171-.534C22.927 18.612 24 16.88 24 15.567c0-2.955-2.845-5.35-6.353-5.35h-.133zm-2.327 3.139a.832.832 0 110 1.664.832.832 0 010-1.664zm4.66 0a.832.832 0 110 1.664.832.832 0 010-1.664z"/></svg>
-                    微信咨询
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <section class="hero">
-        <img class="hero-bg" src="https://z-cdn-media.chatglm.cn/files/0256612b-4d56-4d5c-a9ec-154366e4f83b.png?auth_key=1884272387-73262aa0831b4746b8f35ff20237bc79-0-336455b39b005269d0da35d2d9b7e450" alt="CT Gold 建筑外观">
-        <div class="hero-ov"></div>
-        <div class="hero-c">
-            <div class="c">
-                <div class="hero-tag">🔥 最后一个可用单位 — 稀缺不等人</div>
-                <h1>麦弗逊 <span>永久产权</span><br>食阁投资机会</h1>
-                <p class="hero-sub">
-                    CT Gold B1工业食阁 <strong>#01-01</strong>，2,293平方呎（213平方米），<strong>海外买家免ABSD</strong>，无需抽签，直接购买。由Chiu Teng Group开发。
-                </p>
-                <div class="hero-ctas">
-                    <button class="btn btn-wc" onclick="openQR()">
-                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295.06 0 .12-.02.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05a6.42 6.42 0 01-.253-1.815c0-3.544 3.27-6.42 7.303-6.42.262 0 .517.022.773.042C16.794 4.308 13.084 2.188 8.691 2.188zm-2.87 4.401a1.026 1.026 0 110 2.052 1.026 1.026 0 010-2.052zm5.827 0a1.026 1.026 0 110 2.052 1.026 1.026 0 010-2.052zm4.866 3.628c-3.508 0-6.353 2.395-6.353 5.35 0 2.956 2.845 5.35 6.353 5.35.71 0 1.393-.108 2.04-.307a.699.699 0 01.578.08l1.527.893a.262.262 0 00.134.043.237.237 0 00.233-.237c0-.058-.023-.115-.039-.171l-.313-1.186a.477.477 0 01.171-.534C22.927 18.612 24 16.88 24 15.567c0-2.955-2.845-5.35-6.353-5.35h-.133zm-2.327 3.139a.832.832 0 110 1.664.832.832 0 010-1.664zm4.66 0a.832.832 0 110 1.664.832.832 0 010-1.664z"/></svg>
-                        扫码咨询
-                    </button>
-                    <a href="#details" class="btn btn-gold">查看详情 →</a>
-                    <a href="tel:+6588044132" class="btn btn-ghost">致电 Terry</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="price-bar">
-        <div class="c">
-            <div class="price-grid reveal">
-                <div class="price-item">
-                    <div class="label">售价</div>
-                    <div class="val gold">$6,870,635</div>
-                    <div class="unit">新加坡元</div>
-                </div>
-                <div class="price-item">
-                    <div class="label">建筑面积</div>
-                    <div class="val">2,293 <span class="unit">平方呎</span></div>
-                    <div class="unit">213 平方米</div>
-                </div>
-                <div class="price-item">
-                    <div class="label">产权</div>
-                    <div class="val green">永久产权</div>
-                    <div class="unit">Freehold</div>
-                </div>
-                <div class="price-item">
-                    <div class="label">海外买家ABSD</div>
-                    <div class="val green">0% ✅</div>
-                    <div class="unit">工业物业豁免</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="sec">
-        <div class="c">
-            <div class="reveal">
-                <div class="sec-label" style="background:var(--gold-s);border:1px solid var(--gold-b);color:var(--gold);">💎 投资亮点</div>
-                <h2 class="sec-title">四大核心优势</h2>
-            </div>
-            <div class="hl-grid">
-                <div class="hl-card reveal">
-                    <div class="icon" style="background:var(--gold-s);color:var(--gold);">🔑</div>
-                    <h3 class="gold">永久产权</h3>
-                    <p>新加坡永久产权工业食阁日益稀缺，无到期风险，资产可世代传承。</p>
-                </div>
-                <div class="hl-card reveal">
-                    <div class="icon" style="background:var(--green-s);color:var(--green);">⚡</div>
-                    <h3 class="green">无需抽签</h3>
-                    <p>直接购买，无需抽签流程，大幅缩短交易周期，抢占先机。</p>
-                </div>
-                <div class="hl-card reveal">
-                    <div class="icon" style="background:var(--blue-s);color:var(--blue);">💰</div>
-                    <h3 class="blue">免ABSD</h3>
-                    <p>海外买家购工业物业免付买家印花税，投资成本显著降低。</p>
-                </div>
-                <div class="hl-card reveal">
-                    <div class="icon" style="background:var(--red-s);color:var(--red);">🔥</div>
-                    <h3 style="color:var(--red);">最后一个单位</h3>
-                    <p>CT Gold B1食阁唯一剩余单位，稀缺性决定价值，售完即止。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="sec" style="background:rgba(255,255,255,0.01);">
-        <div class="c">
-            <div class="reveal">
-                <div class="sec-label" style="background:var(--gold-s);border:1px solid var(--gold-b);color:var(--gold);">🏢 项目实景</div>
-                <h2 class="sec-title">CT Gold @ 麦弗逊</h2>
-                <p class="sec-desc">由Chiu Teng Group倾力打造，63个工业单位与3个永久批准的大型食阁，新加坡罕见永久地契B1工业项目。</p>
-            </div>
-            <div class="img-grid reveal">
-                <div class="img-card">
-                    <img src="https://z-cdn-media.chatglm.cn/files/292f25de-e0ad-4077-8846-d04fe6b215a5.jpg?auth_key=1884109112-ea476ec569d8416f87a82cdcf017f04d-0-b6209e425271e8302702250a4d052cc" alt="CT Gold 建筑外观">
-                    <div class="img-card-caption">建筑外观 — 店铺与绿植环绕</div>
-                </div>
-                <div class="img-card">
-                    <img src="https://z-cdn-media.chatglm.cn/files/cc0ff840-240a-4093-9ce7-9a9daab20762.jpg?auth_key=1884109112-30d53cf4dd9744e4e880d4a7c31e16d7e-0-fdb3c70a36c5b3c8d9535b518194e760" alt="CT Gold 夜景">
-                    <div class="img-card-caption">夜景 — "新加坡罕见永久地契"</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="sec">
-        <div class="c">
-            <div class="reveal">
-                <div class="sec-label" style="background:var(--gold-s);border:1px solid var(--gold-b);color:var(--gold);">🍽️ 午餐商机</div>
-                <h2 class="sec-title">稳定的<strong>午餐高峰期</strong>收入</h2>
-                <p class="sec-desc">麦弗逊工业区密集的办公人群，为食阁业务提供可预测的每日现金流。</p>
-            </div>
-            <div class="reveal" style="margin:1.5rem 0;">
-                <div class="img-showcase" style="max-height:300px;overflow:hidden;border-radius:var(--r);border:1px solid var(--border);">
-                    <img src="https://z-cdn-media.chatglm.cn/files/4cfe3d1a-aedf-440e-92be-95f54256e2fc.png?auth_key=1884272387-309f58e5bf294f86af5fbc6532a4d51a-0-384729c8def6430e0233ab85aca6db39" alt="餐饮场景">
-                </div>
-                <p class="img-caption">周边丰富的餐饮选择为食阁业务创造理想营商环境</p>
-            </div>
-            <div style="margin-top:1.5rem;">
-                <div class="content-block reveal">
-                    <h3>📊 强劲的午餐人流</h3>
-                    <p>麦弗逊工业区拥有众多周边工业楼宇，每天中午11:30至下午1:30期间，来自周围建筑的<strong>数百名员工</strong>需要就餐。工业区食阁在午餐高峰期可吸引<strong>100-300+名顾客</strong>，平均每位顾客消费$6-12新加坡元。</p>
-                </div>
-                <div class="content-block reveal">
-                    <h3>📍 优越的地理位置</h3>
-                    <p>CT Gold位于麦弗逊工业区中心，靠近Circuit Road美食中心和多个购物中心。该区域已成为新加坡成熟的商业集群，拥有众多物流公司、轻工业制造商和科技企业。</p>
-                </div>
-                <div class="content-block reveal">
-                    <h3>🚗 便利的交通连接</h3>
-                    <p>连接主要高速公路（<strong>PIE、CTE、KPE</strong>），距离<strong>Potong Pasir地铁站仅8分钟步行</strong>。20分钟内可达中央商务区和乌节路。</p>
-                </div>
-                <div class="content-block reveal">
-                    <h3>📈 多元化收入流</h3>
-                    <ul>
-                        <li>早餐服务（7:00 AM - 9:00 AM）</li>
-                        <li>下午茶点（2:00 PM - 4:00 PM）</li>
-                        <li>全天饮料和小食</li>
-                        <li>办公室会议餐饮服务</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="sec" style="background:rgba(255,255,255,0.01);">
-        <div class="c">
-            <div class="reveal">
-                <div class="sec-label" style="background:var(--blue-s);border:1px solid rgba(59,130,246,0.2);color:var(--blue);">📍 区位交通</div>
-                <h2 class="sec-title">黄金地段，四通八达</h2>
-            </div>
-            <div class="reveal" style="margin-top:1.5rem;">
-                <div class="img-showcase" style="border:1px solid var(--border);">
-                    <img src="https://z-cdn-media.chatglm.cn/files/adc25820-7db0-4c1d-995f-dc52b7b3e3ef.jpg?auth_key=1884109112-7af87c03c6a54088862b423bdf863b6c-0-f272da974a122284c90420e24f3cb0c6" alt="CT Gold 区位交通图">
-                </div>
-                <p class="img-caption">绿城·吃·逛·通·商 — 周边设施一览</p>
-            </div>
-            <div class="hl-grid reveal" style="margin-top:1.5rem;">
-                <div class="hl-card" style="border-left:3px solid var(--gold);">
-                    <h3 class="gold" style="font-size:1.1rem;">Potong Pasir MRT</h3>
-                    <p>8分钟步行 · 东北线 · 最接近的地铁站</p>
-                </div>
-                <div class="hl-card" style="border-left:3px solid var(--green);">
-                    <h3 class="green" style="font-size:1.1rem;">中央商业区 CBD</h3>
-                    <p>12分钟车程 · Marina Bay Sands / Orchard</p>
-                </div>
-                <div class="hl-card" style="border-left:3px solid var(--blue);">
-                    <h3 class="blue" style="font-size:1.1rem;">Changi Airport</h3>
-                    <p>15分钟车程</p>
-                </div>
-                <div class="hl-card" style="border-left:3px solid var(--text-3);">
-                    <h3 style="font-size:1.1rem;">PIE / CTE / KPE</h3>
-                    <p>4分钟车程 · 三条主要高速直达</p>
-                </div>
-            </div>
-            <p class="reveal" style="text-align:center;font-size:0.75rem;color:var(--text-3);margin-top:1.5rem;">
-                * 所有距离及行程时间均为估算值，基于CT Gold至各目的地的计算，实际行程时间可能因时段而有所不同。资料来源：OneMap/Google Maps
-            </p>
-        </div>
-    </section>
-
-    <section id="details" class="sec">
-        <div class="c">
-            <div class="reveal">
-                <div class="sec-label" style="background:var(--gold-s);border:1px solid var(--gold-b);color:var(--gold);">📋 单位详情</div>
-                <h2 class="sec-title">#01-01 单位资料</h2>
-            </div>
-            <div class="det-grid reveal">
-                <div class="det-cell">
-                    <div class="d-label">单位号码</div>
-                    <div class="d-val">#01-01</div>
-                </div>
-                <div class="det-cell">
-                    <div class="d-label">单位类型</div>
-                    <div class="d-val">无摊位餐厅</div>
-                </div>
-                <div class="det-cell">
-                    <div class="d-label">建筑面积</div>
-                    <div class="d-val gold">2,293 <span class="d-sub">平方呎</span></div>
-                    <div class="d-sub">213 平方米</div>
-                </div>
-                <div class="det-cell">
-                    <div class="d-label">摊位数</div>
-                    <div class="d-val">5</div>
-                </div>
-                <div class="det-cell">
-                    <div class="d-label">座位数</div>
-                    <div class="d-val">88</div>
-                </div>
-                <div class="det-cell">
-                    <div class="d-label">所在楼层</div>
-                    <div class="d-val">1楼</div>
-                </div>
-                <div class="det-cell">
-                    <div class="d-label">产权类型</div>
-                    <div class="d-val green">永久产权</div>
-                </div>
-                <div class="det-cell">
-                    <div class="d-label">是否需要抽签</div>
-                    <div class="d-val green">否 ✅</div>
-                </div>
-                <div class="det-cell">
-                    <div class="d-label">最近地铁站</div>
-                    <div class="d-val blue">Potong Pasir</div>
-                    <div class="d-sub">8分钟步行</div>
-                </div>
-                <div class="det-cell">
-                    <div class="d-label">高速公路</div>
-                    <div class="d-val">PIE / CTE / KPE</div>
-                </div>
-            </div>
-            <div class="reveal" style="text-align:center;padding:1.5rem;border-radius:var(--r);border:2px solid var(--gold);background:var(--gold-s);">
-                <div style="font-size:0.75rem;color:var(--text-3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.375rem;">询价</div>
-                <div style="font-size:1.5rem;font-weight:600;color:var(--gold);">新加坡元 $6,870,635</div>
-            </div>
-        </div>
-    </section>
-
-    <section class="sec" style="background:rgba(255,255,255,0.01);">
-        <div class="c">
-            <div class="reveal">
-                <div class="sec-label" style="background:var(--blue-s);border:1px solid rgba(59,130,246,0.2);color:var(--blue);">📐 平面图</div>
-                <h2 class="sec-title">#01-01 楼层平面图</h2>
-            </div>
-            <div class="reveal" style="margin-bottom:1.5rem;">
-                <div class="img-showcase" style="border:1px solid var(--border);border-radius:var(--r);">
-                    <img src="https://z-cdn-media.chatglm.cn/files/a9322e98-0eb9-43a2-8c6e-91c9a7f27899.jpg?auth_key=1884199503-c6c6b32d0e6b48b0b6461327bcbda74f-0-f4e7c43ef111c6d78f10be79ab045ddd" alt="#01-01 平面示意图">
-                </div>
-                <p class="img-caption">#01-01 餐厅1 — 5个摊位 · 88个座位 · 厨房 · 取餐柜台 · 厕所</p>
-            </div>
-            <div class="reveal">
-                <div class="img-showcase" style="max-height:500px;overflow:hidden;border:1px solid var(--border);border-radius:var(--r);">
-                    <img src="https://z-cdn-media.chatglm.cn/files/5804602f-b047-4caf-b1c6-8fb239fd6af9.png?auth_key=1884272387-6cc81e8ec985468794bf07134364b832-0-f0412fe1e96b0bf0e90e8dfd73dc685a" alt="1楼平面图 — #01-01 位置概览">
-                </div>
-                <p class="img-caption">1楼整体平面图 — <span style="color:var(--gold);">橙色区域</span>为#01-01，左侧为#01-02和#01-03无摊位餐厅</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="sec">
-        <div class="c">
-            <div class="reveal">
-                <div class="sec-label" style="background:var(--blue-s);border:1px solid rgba(59,130,246,0.2);color:var(--blue);">🏗️ 项目配套</div>
-                <h2 class="sec-title">金装级功能配置</h2>
-            </div>
-            <div class="reveal" style="margin-bottom:1.5rem;">
-                <div class="img-showcase" style="max-height:350px;overflow:hidden;border-radius:var(--r);border:1px solid var(--border);">
-                    <img src="https://z-cdn-media.chatglm.cn/files/8680fff5-a7b1-41ce-a79c-0614e29aa39c.jpg?auth_key=1884109112-9479c7871b5b4dfb99eadf3bd09d5ca-0-dcc10afd5d50928980a03a0789103ef" alt="CT Gold 天台休息区">
-                </div>
-                <p class="img-caption">高层天台 — 登高望远，尽享金辉</p>
-            </div>
-            <div class="hl-grid">
-                <div class="hl-card reveal">
-                    <div class="icon" style="background:var(--gold-s);color:var(--gold);">🏗️</div>
-                    <h3 class="gold">CAT-3 装卸坡道</h3>
-                    <p>6层坡道，可直接装卸货物，适用于<7.5米刚性货车。</p>
-                </div>
-                <div class="hl-card reveal">
-                    <div class="icon" style="background:var(--green-s);color:var(--green);">🛗</div>
-                    <h3 class="green">独立客梯与服务电梯</h3>
-                    <p>客运与服务电梯分开，物流人流互不干扰。</p>
-                </div>
-                <div class="hl-card reveal">
-                    <div class="icon" style="background:var(--blue-s);color:var(--blue);">📏</div>
-                    <h3 class="blue">层高 5.6-7.35米</h3>
-                    <p>宽敞层高，满足各类工业用途需求。</p>
-                </div>
-                <div class="hl-card reveal">
-                    <div class="icon" style="background:var(--wechat-s);color:var(--wechat);">♻️</div>
-                    <h3 style="color:var(--wechat);">环保可持续</h3>
-                    <p>太阳能板(规划中)、电动车充电站(规划中)、节水设备、双层玻璃窗。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="sec" style="background:rgba(255,255,255,0.01);">
-        <div class="c">
-            <div class="reveal">
-                <div class="sec-label" style="background:var(--gold-s);border:1px solid var(--gold-b);color:var(--gold);">🏆 为什么选择 CT Gold</div>
-                <h2 class="sec-title">六大利好因素</h2>
-            </div>
-            <div style="margin-top:2rem;">
-                <div class="content-block reveal">
-                    <h3>🏢 战略性区位</h3>
-                    <p>麦弗逊工业区中心位置，优秀连接性与高人流量，成熟的商业生态。由Chiu Teng Group（自1999年）开发，代表项目包括CT Hub、CT FoodNex、Tagore 8等。</p>
-                </div>
-                <div class="content-block reveal">
-                    <h3>💎 永久产权稀缺性</h3>
-                    <p>永久产权工业食阁单位在新加坡极为罕见，备受投资者和经营者青睐，长期保值增值。</p>
-                </div>
-                <div class="content-block reveal">
-                    <h3>⚡ 无需抽签</h3>
-                    <p>直接购买流程，免去抽签等待，加快收购速度，抢占稀缺资源。</p>
-                </div>
-                <div class="content-block reveal">
-                    <h3>📈 高租赁收益</h3>
-                    <p>工业食阁在此优越位置通常能获得强劲的租赁回报，稳定的被动收入来源。</p>
-                </div>
-                <div class="content-block reveal">
-                    <h3>🏗️ 现代化设施</h3>
-                    <p>每单位配备独立洗手间、卷帘门入口，公共休憩亭，感应式照明，部分单位双层玻璃窗。</p>
-                </div>
-                <div class="content-block reveal">
-                    <h3>🔥 最后可用单位</h3>
-                    <p>这是唯一剩余的单位——稀缺性即价值，机会不会等待。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="sec">
-        <div class="c" style="max-width:48rem;">
-            <div class="urgency reveal">
-                <h3>⚠️ <span>永久产权工业食阁</span>日益稀缺</h3>
-                <p>CT Gold由Chiu Teng Group开发，代表了一项具有强大基本面和优秀长期价值的独特投资。</p>
-                <p style="margin-top:1rem;font-size:1.1rem;font-weight:600;color:var(--text);">这是最后一个可用单位。不要错过。</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="sec" style="background:rgba(255,255,255,0.01);">
-        <div class="c">
-            <div class="reveal">
-                <div class="sec-label" style="background:var(--gold-s);border:1px solid var(--gold-b);color:var(--gold);">🏗️ 开发商</div>
-                <h2 class="sec-title">Chiu Teng Group <span style="font-size:0.75em;color:var(--text-3);font-weight:400;display:block;">九鼎集团 · Since 1999</span></h2>
-            </div>
-            <div class="reveal dev-grid" style="margin-top:1.5rem;">
-                <div>
-                    <div class="img-showcase" style="max-height:400px;overflow:hidden;border-radius:var(--r);border:1px solid var(--border);">
-                        <img src="https://z-cdn-media.chatglm.cn/files/2050a4d0-5c26-4393-8daa-953de0526cc9.jpg?auth_key=1884109112-62d337d44b374b37889d84f190c31b40-0-90e7717a8264215209e4691055a2c09b" alt="Chiu Teng Group 代表项目">
-                    </div>
-                </div>
-                <div>
-                    <div class="content-block" style="margin-bottom:0;">
-                        <p style="font-size:0.95rem;color:var(--text);line-height:1.8;margin-bottom:1rem;">Chiu Teng Group自1999年起，以高质量工业与商业物业的开发建造建立了卓越声誉。</p>
-                        <p style="font-size:0.9rem;color:var(--text-2);line-height:1.7;margin-bottom:1rem;">项目以智能化设计和可靠施工为核心，强调灵活的模块化设计。从开发到施工，交付激发创新的空间。</p>
-                        <div style="padding:1rem;border-radius:0.75rem;background:var(--gold-s);border:1px solid var(--gold-b);">
-                            <div style="font-size:0.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;">代表项目</div>
-                            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-                                <span style="padding:0.25rem 0.75rem;background:rgba(255,255,255,0.05);border-radius:0.375rem;font-size:0.8rem;color:var(--text-2);">CT Hub</span>
-                                <span style="padding:0.25rem 0.75rem;background:rgba(255,255,255,0.05);border-radius:0.375rem;font-size:0.8rem;color:var(--text-2);">CT Hub 2</span>
-                                <span style="padding:0.25rem 0.75rem;background:rgba(255,255,255,0.05);border-radius:0.375rem;font-size:0.8rem;color:var(--text-2);">CT FoodNex</span>
-                                <span style="padding:0.25rem 0.75rem;background:rgba(255,255,255,0.05);border-radius:0.375rem;font-size:0.8rem;color:var(--text-2);">CT FoodChain</span>
-                                <span style="padding:0.25rem 0.75rem;background:rgba(255,255,255,0.05);border-radius:0.375rem;font-size:0.8rem;color:var(--text-2);">Tagore 8</span>
-                                <span style="padding:0.25rem 0.75rem;background:rgba(255,255,255,0.05);border-radius:0.375rem;font-size:0.8rem;color:var(--text-2);">CT Pemimpin</span>
-                                <span style="padding:0.25rem 0.75rem;background:rgba(255,255,255,0.05);border-radius:0.375rem;font-size:0.8rem;color:var(--text-2);">9@Tagore</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="wechat-contact" class="sec" style="background:rgba(255,255,255,0.01);">
-        <div class="c" style="max-width:40rem;">
-            <div class="wc-contact reveal">
-                <div style="font-size:2rem;margin-bottom:0.5rem;">💬</div>
-                <h2 style="font-size:1.5rem;font-weight:600;margin-bottom:0.5rem;">扫码添加Terry微信</h2>
-                <p style="font-size:0.9rem;color:var(--text-2);">打开微信 → 点击"+" → 扫一扫</p>
-                <div class="wc-qr">
-                    <img src="https://z-cdn-media.chatglm.cn/files/7f60f527-7ad7-46af-9b85-5ce0dda3e910.jpg?auth_key=1884037889-3c58d424ccfb4d24addf844fb93c251e-0-388cf89981f82ac5c9b538f0f98330cc" alt="微信二维码">
-                </div>
-                <p class="wc-id">微信号：<strong>好汉哥</strong></p>
-                <div class="wc-alt">
-                    <a href="tel:+6588044132">
-                        <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                        +65 8804 4132
-                    </a>
-                    <a href="mailto:tgy0660@yahoo.com.sg">
-                        <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                        tgy0660@yahoo.com.sg
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="sec" style="padding:1.5rem 0;">
-        <div class="c">
-            <div class="footer-inner">
-                <div>
-                    <span style="color:var(--gold);font-weight:600;">CT Gold</span> @ 麦弗逊 · 永久产权B1工业建筑 · Chiu Teng Group
-                </div>
-                <div class="footer-links">
-                    <a href="https://cn.terryyuen.com">返回首页</a>
-                    <a href="https://terryyuen.com">English →</a>
-                </div>
-            </div>
-            <div style="margin-top:0.75rem;font-size:0.75rem;color:var(--text-3);">
-                官方营销代理：Terry Yuen · CEA注册号：R030418F · 微信：好汉哥 · +65 8804 4132 · tgy0660@yahoo.com.sg
-            </div>
-            <div class="footer-disclaimer">
-                © 2026 CT Gold / Chiu Teng Group. 版权所有。| 免责声明：本页面为营销材料，不构成法律建议。在做出任何投资决定之前，请咨询您的法律和财务顾问。所有信息以实际买卖合同为准。建筑图则编号：A2021-00001-2025-BP01（2026年3月30日）
-            </div>
-        </div>
-    </footer>
-
-    <div class="float-wc" onclick="openQR()">
-        <span class="fw-l">扫码咨询</span>
-        <div class="fw-i">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295.06 0 .12-.02.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05a6.42 6.42 0 01-.253-1.815c0-3.544 3.27-6.42 7.303-6.42.262 0 .517.022.773.042C16.794 4.308 13.084 2.188 8.691 2.188zm-2.87 4.401a1.026 1.026 0 110 2.052 1.026 1.026 0 010-2.052zm5.827 0a1.026 1.026 0 110 2.052 1.026 1.026 0 010-2.052zm4.866 3.628c-3.508 0-6.353 2.395-6.353 5.35 0 2.956 2.845 5.35 6.353 5.35.71 0 1.393-.108 2.04-.307a.699.699 0 01.578.08l1.527.893a.262.262 0 00.134.043.237.237 0 00.233-.237c0-.058-.023-.115-.039-.171l-.313-1.186a.477.477 0 01.171-.534C22.927 18.612 24 16.88 24 15.567c0-2.955-2.845-5.35-6.353-5.35h-.133zm-2.327 3.139a.832.832 0 110 1.664.832.832 0 010-1.664zm4.66 0a.832.832 0 110 1.664.832.832 0 010-1.664z"/></svg>
-        </div>
-    </div>
-
-    <div id="qrModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;" onclick="closeQR(event)">
-        <div style="background:#1A1D21;border:1px solid var(--border);border-radius:1.5rem;padding:2.5rem 2rem;max-width:380px;width:90%;text-align:center;position:relative;transform:scale(0.9) translateY(20px);transition:transform .4s cubic-bezier(.4,0,.2,1);" onclick="event.stopPropagation()">
-            <button class="qr-close" onclick="closeQR()">
-                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-            <div style="font-size:2rem;">💬</div>
-            <h3 style="font-size:1.15rem;font-weight:600;margin-top:0.5rem;">添加Terry微信</h3>
-            <p style="font-size:0.85rem;color:var(--text-2);margin-top:0.25rem;">咨询 CT Gold 食阁投资</p>
-            <div style="width:200px;height:200px;margin:1.5rem auto;background:#fff;border-radius:1rem;padding:10px;display:flex;align-items:center;justify-content:center;">
-                <img src="https://z-cdn-media.chatglm.cn/files/7f60f527-7ad7-46af-9b85-5ce0dda3e910.jpg?auth_key=1884037889-3c58d424ccfb4d24addf844fb93c251e-0-388cf89981f82ac5c9b538f0f98330cc" alt="微信二维码" style="width:100%;height:100%;object-fit:contain;border-radius:0.5rem;">
-            </div>
-            <p style="font-size:0.8rem;color:var(--text-3);">微信号：<strong style="color:var(--text);">好汉哥</strong></p>
-            <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);font-size:0.75rem;color:var(--text-3);">CT Gold #01-01 · 永久产权食阁</div>
-        </div>
-    </div>
-
-    <script>
-        (function() {
-            // Reveal on scroll - with try/catch so any error won't break everything
-            try {
-                var obs = new IntersectionObserver(function(entries) {
-                    entries.forEach(function(entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('vis');
-                        }
-                    });
-                }, { threshold: 0.1 });
-
-                var revealEls = document.querySelectorAll('.reveal');
-                for (var i = 0; i < revealEls.length; i++) {
-                    obs.observe(revealEls[i]);
-                }
-            } catch(e) {
-                // If observer fails, show everything immediately
-                var fallback = document.querySelectorAll('.reveal');
-                for (var j = 0; j < fallback.length; j++) {
-                    fallback[j].classList.add('vis');
-                }
-            }
-
-            // Hide floating button when hero is visible
-            try {
-                var floatBtn = document.querySelector('.float-wc');
-                var heroEl = document.querySelector('.hero');
-                if (floatBtn && heroEl) {
-                    var heroObs = new IntersectionObserver(function(entries) {
-                        if (entries[0].isIntersecting) {
-                            floatBtn.style.opacity = '0';
-                            floatBtn.style.pointerEvents = 'none';
-                        } else {
-                            floatBtn.style.opacity = '1';
-                            floatBtn.style.pointerEvents = 'all';
-                        }
-                        floatBtn.style.transition = 'opacity .3s';
-                    }, { threshold: 0.5 });
-                    heroObs.observe(heroEl);
-                }
-            } catch(e) {}
-
-            // Smooth scroll for anchor links
-            try {
-                var anchors = document.querySelectorAll('a[href^="#"]');
-                for (var k = 0; k < anchors.length; k++) {
-                    anchors[k].addEventListener('click', function(e) {
-                        var href = this.getAttribute('href');
-                        if (href !== '#') {
-                            e.preventDefault();
-                            var target = document.querySelector(href);
-                            if (target) {
-                                target.scrollIntoView({ behavior: 'smooth' });
-                            }
-                        }
-                    });
-                }
-            } catch(e) {}
-        })();
-
-        // QR Modal functions (global scope for onclick)
-        function openQR() {
-            var modal = document.getElementById('qrModal');
-            var inner = document.querySelector('#qrModal > div');
-            if (modal) { modal.style.opacity = '1'; modal.style.pointerEvents = 'all'; }
-            if (inner) { inner.style.transform = 'scale(1) translateY(0)'; }
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeQR(e) {
-            if (!e || e.target === e.currentTarget) {
-                var modal = document.getElementById('qrModal');
-                var inner = document.querySelector('#qrModal > div');
-                if (modal) { modal.style.opacity = '0'; modal.style.pointerEvents = 'none'; }
-                if (inner) { inner.style.transform = 'scale(0.9) translateY(20px)'; }
-                document.body.style.overflow = '';
-            }
-        }
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeQR();
-        });
-
-        // SAFETY NET: If observer didn't fire after 1.5s, force-show everything
         setTimeout(function() {
             var hidden = document.querySelectorAll('.reveal:not(.vis)');
             for (var n = 0; n < hidden.length; n++) {
